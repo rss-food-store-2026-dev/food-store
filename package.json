@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc",
+    "dev":"vite",
+    "build": "tsc && vite build",
     "lint": "eslint src tests",
     "format": "prettier --write --no-error-on-unmatched-pattern \"src/**/*.ts\" \"tests/**/*.ts\" \"styles/**/*.css\" index.html DESIGN.md package.json tsconfig.json tsconfig.eslint.json .prettierrc",
     "test": "vitest run --passWithNoTests",
@@ -31,6 +32,7 @@
     "prettier": "^3.4.2",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.15.0",
+    "vite": "^5.4.21",
     "vitest": "^2.1.9"
   }
 }
