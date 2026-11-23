@@ -1,1 +1,48 @@
-// Entry point required by tsconfig.json; application logic will be added later.
+import './app/styles/main.css';
+import { createAboutPage } from './pages/about/ui/about-page.js';
+import type { AppRoute } from './widgets/header/ui/header.js';
+import { createHeader } from './widgets/header/ui/header.js';
+
+function bootstrap(): void {
+  const appRoot = document.getElementById('app');
+  if (!appRoot) {
+    throw new Error('Root container #app was not found in index.html');
+  }
+
+  const initialRoute: AppRoute = 'about';
+
+  const mainContent = document.createElement('main');
+  mainContent.id = 'main-content';
+  mainContent.className = 'main-content';
+
+  const aboutSection = createAboutPage();
+  aboutSection.hidden = false;
+
+  const catalogSection = document.createElement('section');
+  catalogSection.id = 'catalog-root';
+  catalogSection.hidden = true;
+
+  const cartSection = document.createElement('section');
+  cartSection.id = 'cart-root';
+  cartSection.hidden = true;
+
+  const routeSections: Readonly<Record<AppRoute, HTMLElement>> = {
+    about: aboutSection,
+    catalog: catalogSection,
+    cart: cartSection,
+  };
+
+  const handleNavigate = (nextRoute: AppRoute): void => {
+    const routes: readonly AppRoute[] = ['about', 'catalog', 'cart'];
+    routes.forEach((route) => {
+      routeSections[route].hidden = route !== nextRoute;
+    });
+  };
+
+  const header = createHeader(initialRoute, handleNavigate);
+
+  mainContent.append(aboutSection, catalogSection, cartSection);
+  appRoot.append(header, mainContent);
+}
+
+bootstrap();

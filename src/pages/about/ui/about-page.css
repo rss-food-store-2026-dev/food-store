@@ -1,0 +1,52 @@
+.about-page__title {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+  color: var(--color-text-main);
+}
+
+.about-page__description {
+  margin: 0 0 2rem;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+
+.about-page__subtitle {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  color: var(--color-text-main);
+}
+
+.team-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-card {
+  padding: 1.25rem;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.team-card__name {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  color: var(--color-text-main);
+}
+
+.team-card__login {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.team-card__contribution {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
