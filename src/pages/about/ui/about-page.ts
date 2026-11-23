@@ -1,3 +1,4 @@
+import './about-page.css';
 import { TEAM_MEMBERS } from '../../../shared/config/team.js';
 
 export function createAboutPage(): HTMLElement {

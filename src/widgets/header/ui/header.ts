@@ -1,3 +1,5 @@
+import './header.css';
+
 export type AppRoute = 'about' | 'catalog' | 'cart';
 
 interface NavItem {
