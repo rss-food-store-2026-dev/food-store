@@ -1,0 +1,50 @@
+import { TEAM_MEMBERS } from '../../../shared/config/team.js';
+
+export function createAboutPage(): HTMLElement {
+  const section = document.createElement('section');
+  section.id = 'about-root';
+  section.className = 'about-page';
+
+  const title = document.createElement('h1');
+  title.className = 'about-page__title';
+  title.textContent = 'Food Store';
+
+  const description = document.createElement('p');
+  description.className = 'about-page__description';
+  description.textContent =
+    'An educational online grocery store featuring a product catalog, category filtering, and an interactive shopping cart.';
+
+  const teamHeading = document.createElement('h2');
+  teamHeading.className = 'about-page__subtitle';
+  teamHeading.textContent = 'Project Team';
+
+  const list = document.createElement('ul');
+  list.className = 'team-list';
+
+  TEAM_MEMBERS.forEach((member) => {
+    const item = document.createElement('li');
+    item.className = 'team-card';
+
+    const nameEl = document.createElement('h3');
+    nameEl.className = 'team-card__name';
+    nameEl.textContent = member.displayName;
+
+    const loginEl = document.createElement('p');
+    loginEl.className = 'team-card__login';
+    loginEl.textContent = `@${member.githubLogin}`;
+
+    const contributionEl = document.createElement('p');
+    contributionEl.className = 'team-card__contribution';
+    const trimmedContribution = member.contribution.trim();
+    contributionEl.textContent =
+      trimmedContribution.length > 0
+        ? trimmedContribution
+        : 'Contribution details will be added before the final release.';
+
+    item.append(nameEl, loginEl, contributionEl);
+    list.append(item);
+  });
+
+  section.append(title, description, teamHeading, list);
+  return section;
+}
