@@ -1,5 +1,6 @@
 import './app/styles/main.css';
 import { createAboutPage } from './pages/about/ui/about-page.js';
+import { createCatalogWidget } from './widgets/catalog/ui/catalog-widget.js';
 import type { AppRoute } from './widgets/header/ui/header.js';
 import { createHeader } from './widgets/header/ui/header.js';
 
@@ -43,6 +44,12 @@ function bootstrap(): void {
 
   mainContent.append(aboutSection, catalogSection, cartSection);
   appRoot.append(header, mainContent);
+
+  const mountedCatalogRoot = document.getElementById('catalog-root');
+  if (!mountedCatalogRoot) {
+    throw new Error('Catalog container #catalog-root was not found in DOM');
+  }
+  mountedCatalogRoot.append(createCatalogWidget());
 }
 
 bootstrap();
