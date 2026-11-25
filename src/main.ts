@@ -3,6 +3,7 @@ import { createAboutPage } from './pages/about/ui/about-page.js';
 import { createCatalogWidget } from './widgets/catalog/ui/catalog-widget.js';
 import type { AppRoute } from './widgets/header/ui/header.js';
 import { createHeader } from './widgets/header/ui/header.js';
+import { createCartWidget } from './widgets/cart/index.js';
 
 function bootstrap(): void {
   const appRoot = document.getElementById('app');
@@ -50,6 +51,12 @@ function bootstrap(): void {
     throw new Error('Catalog container #catalog-root was not found in DOM');
   }
   mountedCatalogRoot.append(createCatalogWidget());
+
+  const mountedCartRoot = document.getElementById('cart-root');
+  if (!mountedCartRoot) {
+    throw new Error('Cart container #cart-root was not found in DOM');
+  }
+  mountedCartRoot.append(createCartWidget());
 }
 
 bootstrap();
