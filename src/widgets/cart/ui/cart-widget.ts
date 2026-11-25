@@ -16,6 +16,26 @@ export function createCartWidget(): HTMLElement {
   const cartSummary = document.createElement('div');
   cartSummary.classList.add('cart__summary');
 
+  
+  const render = (items: readonly CartItem[], _summary:CartSummary):void=> {
+	  cartList.replaceChildren()
+	  
+	  if(items.length === 0){
+		const cartItemEmpty = document.createElement('li')
+		cartItemEmpty.classList.add('cart__item--empty');
+		cartItemEmpty.textContent = 'Your cart is empty.';
+		cartList.append(cartItemEmpty);
+		return
+	} else {
+		items.forEach((item)=>{
+		const cartItem = document.createElement('li')
+		cartItem.classList.add('cart__item')
+		cartItem.textContent = item.name
+		cartList.append(cartItem)
+		})
+	}
+  }
+  cartStore.subscribe(render)
   cart.append(cartTitle, cartList, cartSummary);
 
   return cart;
