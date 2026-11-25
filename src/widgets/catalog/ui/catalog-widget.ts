@@ -1,6 +1,7 @@
 import './catalog-widget.css';
 import { PRODUCTS } from '../../../entities/product/index.js';
 import type { Product } from '../../../entities/product/index.js';
+import { cartStore } from '../../../features/cart/index.js';
 import { CART_ADD_EVENT, CART_BUTTON_ATTR } from '../model/cart-contract.js';
 import type { CartAddEventDetail } from '../model/cart-contract.js';
 import {
@@ -19,6 +20,8 @@ const CATEGORY_OPTIONS: readonly CategoryFilter[] = [
   'meat-fish',
   'beverages',
 ];
+
+const ADD_FEEDBACK_DURATION_MS = 800;
 
 function isCategoryFilter(value: string): value is CategoryFilter {
   return CATEGORY_OPTIONS.some((option) => option === value);
@@ -73,12 +76,27 @@ function createProductCard(product: Product): HTMLElement {
   addButton.className = 'product-card__button';
   addButton.textContent = 'Add to Cart';
   addButton.setAttribute(CART_BUTTON_ATTR, product.id);
+
+  let feedbackTimerId: number | null = null;
+
   addButton.addEventListener('click', () => {
+    cartStore.addItem(product);
+
     document.dispatchEvent(
       new CustomEvent<CartAddEventDetail>(CART_ADD_EVENT, {
         detail: { product },
       })
     );
+
+    if (feedbackTimerId !== null) {
+      window.clearTimeout(feedbackTimerId);
+    }
+
+    addButton.textContent = 'Added ✓';
+    feedbackTimerId = window.setTimeout(() => {
+      addButton.textContent = 'Add to Cart';
+      feedbackTimerId = null;
+    }, ADD_FEEDBACK_DURATION_MS);
   });
 
   footer.append(price, addButton);
