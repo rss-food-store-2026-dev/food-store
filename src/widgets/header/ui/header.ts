@@ -1,4 +1,5 @@
 import './header.css';
+import { cartStore } from '../../../features/cart/index.js';
 
 export type AppRoute = 'about' | 'catalog' | 'cart';
 
@@ -56,6 +57,13 @@ export function createHeader(
     buttons.set(route, button);
     nav.append(button);
   });
+
+  const cartButton = buttons.get('cart');
+  if (cartButton) {
+    cartStore.subscribe((_items, summary) => {
+      cartButton.textContent = summary.totalItems > 0 ? `Cart (${summary.totalItems})` : 'Cart';
+    });
+  }
 
   setActiveButton(initialRoute);
   header.append(brand, nav);
