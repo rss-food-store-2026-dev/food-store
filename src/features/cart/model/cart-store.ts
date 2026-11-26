@@ -80,12 +80,21 @@ export function createCartStore() {
   function getSummary(): CartSummary {
     return calculateSummary();
   }
-  function subscribe(listener:CartListener):()=>void {
-	listeners.add(listener)
-	listener([...items], calculateSummary())
-	return ()=>listeners.delete(listener)
+  function subscribe(listener: CartListener): () => void {
+    listeners.add(listener);
+    listener([...items], calculateSummary());
+    return () => listeners.delete(listener);
   }
-  return {addItem, removeItem, updateQuantity, clearCart, applyPromoCode, getItems, getSummary, subscribe}
+  return {
+    addItem,
+    removeItem,
+    updateQuantity,
+    clearCart,
+    applyPromoCode,
+    getItems,
+    getSummary,
+    subscribe,
+  };
 }
 
-export const cartStore = createCartStore()
+export const cartStore = createCartStore();
