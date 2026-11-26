@@ -6,6 +6,9 @@ export function createAboutPage(): HTMLElement {
   section.id = 'about-root';
   section.className = 'about-page';
 
+  const hero = document.createElement('div');
+  hero.className = 'about-page__hero';
+
   const title = document.createElement('h1');
   title.className = 'about-page__title';
   title.textContent = 'Food Store';
@@ -13,7 +16,9 @@ export function createAboutPage(): HTMLElement {
   const description = document.createElement('p');
   description.className = 'about-page__description';
   description.textContent =
-    'An educational online grocery store featuring a product catalog, category filtering, and an interactive shopping cart.';
+    'An online grocery store featuring a curated product catalog, category filtering, and an interactive shopping cart.';
+
+  hero.append(title, description);
 
   const teamHeading = document.createElement('h2');
   teamHeading.className = 'about-page__subtitle';
@@ -46,6 +51,6 @@ export function createAboutPage(): HTMLElement {
     list.append(item);
   });
 
-  section.append(title, description, teamHeading, list);
+  section.append(hero, teamHeading, list);
   return section;
 }

@@ -21,6 +21,9 @@ export function createHeader(
   const header = document.createElement('header');
   header.className = 'app-header';
 
+  const inner = document.createElement('div');
+  inner.className = 'app-header__inner';
+
   const brand = document.createElement('span');
   brand.className = 'app-header__brand';
   brand.textContent = 'Food Store';
@@ -30,6 +33,7 @@ export function createHeader(
   nav.setAttribute('aria-label', 'Main navigation');
 
   const buttons = new Map<AppRoute, HTMLButtonElement>();
+  let cartBadge: HTMLSpanElement | null = null;
 
   const setActiveButton = (activeRoute: AppRoute): void => {
     buttons.forEach((button, route) => {
@@ -47,7 +51,18 @@ export function createHeader(
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'app-nav__button';
-    button.textContent = label;
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = label;
+    button.append(labelSpan);
+
+    if (route === 'cart') {
+      const badge = document.createElement('span');
+      badge.className = 'app-nav__badge';
+      badge.hidden = true;
+      cartBadge = badge;
+      button.append(badge);
+    }
 
     button.addEventListener('click', () => {
       setActiveButton(route);
@@ -58,15 +73,18 @@ export function createHeader(
     nav.append(button);
   });
 
-  const cartButton = buttons.get('cart');
-  if (cartButton) {
+  if (cartBadge !== null) {
+    const badgeElement: HTMLSpanElement = cartBadge;
     cartStore.subscribe((_items, summary) => {
-      cartButton.textContent = summary.totalItems > 0 ? `Cart (${summary.totalItems})` : 'Cart';
+      const count = summary.totalItems;
+      badgeElement.textContent = String(count);
+      badgeElement.hidden = count === 0;
     });
   }
 
   setActiveButton(initialRoute);
-  header.append(brand, nav);
+  inner.append(brand, nav);
+  header.append(inner);
 
   return header;
 }

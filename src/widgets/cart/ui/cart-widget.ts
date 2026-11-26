@@ -86,7 +86,7 @@ export function createCartWidget(): HTMLElement {
 
   const render = (items: readonly CartItem[], summary: CartSummary): void => {
     cartList.replaceChildren();
-    cartSummary.replaceChildren()
+    cartSummary.replaceChildren();
 
     if (items.length === 0) {
       const cartItemEmpty = document.createElement('li');
@@ -99,55 +99,56 @@ export function createCartWidget(): HTMLElement {
         cartList.append(createCartItemRow(item));
       });
 
-      const cartSummaryPromo = document.createElement('div')
+      const cartSummaryPromo = document.createElement('div');
       cartSummaryPromo.classList.add('summary-cart__promo');
 
-      const cartSummaryInput = document.createElement('input')
+      const cartSummaryInput = document.createElement('input');
       cartSummaryInput.classList.add('summary-cart__input');
-      cartSummaryInput.type = 'text'
+      cartSummaryInput.type = 'text';
       cartSummaryInput.placeholder = 'Promo code (SAVE10, FRESH20)';
 
-      const cartSummaryApply = document.createElement('button')
+      const cartSummaryApply = document.createElement('button');
       cartSummaryApply.classList.add('summary-cart__apply');
-      cartSummaryApply.textContent = 'Apply'
-      cartSummaryApply.type = 'button'
-      cartSummaryApply.addEventListener('click', ()=> cartStore.applyPromoCode(cartSummaryInput.value))
-      cartSummaryPromo.append(cartSummaryInput, cartSummaryApply)
+      cartSummaryApply.textContent = 'Apply';
+      cartSummaryApply.type = 'button';
+      cartSummaryApply.addEventListener('click', () =>
+        cartStore.applyPromoCode(cartSummaryInput.value)
+      );
+      cartSummaryPromo.append(cartSummaryInput, cartSummaryApply);
 
-      if(summary.promoCode !==null) {
-        const cartSummaryPromoTag = document.createElement('span')
+      if (summary.promoCode !== null) {
+        const cartSummaryPromoTag = document.createElement('span');
         cartSummaryPromoTag.classList.add('summary-cart__promo-tag');
         cartSummaryPromoTag.textContent = `Applied: ${summary.promoCode}`;
-        cartSummaryPromo.append(cartSummaryPromoTag)
+        cartSummaryPromo.append(cartSummaryPromoTag);
       }
 
-      const cartSummaryTotal= document.createElement('div')
+      const cartSummaryTotal = document.createElement('div');
       cartSummaryTotal.classList.add('summary-cart__totals');
-      
-      const cartSummarySubtotal = document.createElement('p')
+
+      const cartSummarySubtotal = document.createElement('p');
       cartSummarySubtotal.classList.add('summary-cart__row');
       cartSummarySubtotal.textContent = `Subtotal: $${summary.subtotal.toFixed(2)}`;
       cartSummaryTotal.append(cartSummarySubtotal);
 
-      if(summary.discount > 0) {
+      if (summary.discount > 0) {
         const cartSummaryDiscount = document.createElement('p');
         cartSummaryDiscount.classList.add('summary-cart__row');
         cartSummaryDiscount.textContent = `Discount: -$${summary.discount.toFixed(2)}`;
-        cartSummaryTotal.append(cartSummaryDiscount)
+        cartSummaryTotal.append(cartSummaryDiscount);
       }
 
       const cartSummaryAllPrice = document.createElement('p');
       cartSummaryAllPrice.classList.add('summary-cart__all-price');
       cartSummaryAllPrice.textContent = `Total: $${summary.total.toFixed(2)}`;
-      cartSummaryTotal.append(cartSummaryAllPrice)
+      cartSummaryTotal.append(cartSummaryAllPrice);
 
-      const cartSummaryClear = document.createElement('button')
+      const cartSummaryClear = document.createElement('button');
       cartSummaryClear.classList.add('summary-cart__clear');
-      cartSummaryClear.type = 'button'
+      cartSummaryClear.type = 'button';
       cartSummaryClear.textContent = 'Clear Cart';
-      cartSummaryClear.addEventListener('click', ()=>cartStore.clearCart())
-      cartSummary.append(cartSummaryPromo,cartSummaryTotal,cartSummaryClear)
-      
+      cartSummaryClear.addEventListener('click', () => cartStore.clearCart());
+      cartSummary.append(cartSummaryPromo, cartSummaryTotal, cartSummaryClear);
     }
   };
   cartStore.subscribe(render);
