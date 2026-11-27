@@ -43,17 +43,23 @@ function createProductCard(product: Product): HTMLElement {
   const card = document.createElement('article');
   card.className = 'product-card';
 
+  const imageWrapper = document.createElement('div');
+  imageWrapper.className = 'product-card__image-wrapper';
+
   const image = document.createElement('img');
   image.className = 'product-card__image';
   image.src = product.image;
   image.alt = product.name;
   image.loading = 'lazy';
 
+  imageWrapper.append(image);
+
   const body = document.createElement('div');
   body.className = 'product-card__body';
 
   const categoryBadge = document.createElement('span');
   categoryBadge.className = 'product-card__badge';
+  categoryBadge.classList.add(`product-card__badge--${product.category}`);
   categoryBadge.textContent = CATEGORY_LABELS[product.category];
 
   const title = document.createElement('h3');
@@ -73,7 +79,7 @@ function createProductCard(product: Product): HTMLElement {
 
   const addButton = document.createElement('button');
   addButton.type = 'button';
-  addButton.className = 'product-card__button';
+  addButton.className = 'product-card__button btn-primary';
   addButton.textContent = 'Add to Cart';
   addButton.setAttribute(CART_BUTTON_ATTR, product.id);
 
@@ -93,15 +99,18 @@ function createProductCard(product: Product): HTMLElement {
     }
 
     addButton.textContent = 'Added ✓';
+    addButton.classList.add('product-card__button--added');
+
     feedbackTimerId = window.setTimeout(() => {
       addButton.textContent = 'Add to Cart';
+      addButton.classList.remove('product-card__button--added');
       feedbackTimerId = null;
     }, ADD_FEEDBACK_DURATION_MS);
   });
 
   footer.append(price, addButton);
   body.append(categoryBadge, title, description, footer);
-  card.append(image, body);
+  card.append(imageWrapper, body);
 
   return card;
 }
@@ -177,7 +186,7 @@ export function createCatalogWidget(): HTMLElement {
 
       const resetButton = document.createElement('button');
       resetButton.type = 'button';
-      resetButton.className = 'catalog__reset-button';
+      resetButton.className = 'catalog__reset-button btn-secondary';
       resetButton.textContent = 'Reset filters';
       resetButton.addEventListener('click', resetFilters);
 

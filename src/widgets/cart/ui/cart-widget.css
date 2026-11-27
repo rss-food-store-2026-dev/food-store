@@ -1,7 +1,8 @@
 .cart__title {
   margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
   font-size: 2rem;
-  color: var(--color-text-main);
+  color: var(--text-primary);
 }
 
 .cart__list {
@@ -10,16 +11,17 @@
   gap: 0.75rem;
   margin: 0;
   padding: 0;
-  }
+  list-style: none;
+}
 
 .cart__item--empty {
   padding: 2.5rem 1rem;
   font-size: 1rem;
   text-align: center;
-  color: var(--color-text-muted);
-  background-color: var(--color-bg-surface);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  background-color: var(--bg-surface);
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius-md);
 }
 
 .item-cart {
@@ -28,14 +30,16 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .item-cart:hover {
-  border-color: var(--color-border-strong);
+  border-color: var(--border-light);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
@@ -44,8 +48,8 @@
   width: 72px;
   height: 72px;
   object-fit: cover;
-  background-color: var(--color-bg-control);
-  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-sm);
 }
 
 .item-cart__info {
@@ -57,13 +61,15 @@
 
 .item-cart__title {
   margin: 0;
+  font-family: var(--font-heading);
   font-size: 1.05rem;
-  color: var(--color-text-main);
+  color: var(--text-primary);
 }
 
 .item-cart__price {
   font-size: 0.875rem;
-  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 .item-cart__controls {
@@ -81,47 +87,49 @@
   padding: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-text-secondary);
-  background-color: var(--color-bg-control);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .item-cart__qty-btn:hover {
-  background-color: var(--color-bg-control-hover);
+  background-color: #e8e5de;
 }
 
 .item-cart__qty-btn:focus-visible,
 .item-cart__remove:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 1px;
 }
 
 .item-cart__qty {
   min-width: 1.5rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-align: center;
-  color: var(--color-text-main);
+  color: var(--text-primary);
 }
 
 .item-cart__subtotal {
   min-width: 4.5rem;
   font-size: 1rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   text-align: right;
-  color: var(--color-text-main);
+  color: var(--text-primary);
 }
 
 .item-cart__remove {
   padding: 0.45rem 0.75rem;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #dc2626;
+  color: var(--status-danger);
   background-color: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
@@ -133,15 +141,16 @@
 .cart__summary:empty {
   display: none;
 }
+
 .summary-cart {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   margin-top: 1.25rem;
   padding: 1.25rem;
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
 }
 
 .summary-cart__promo {
@@ -150,7 +159,7 @@
   align-items: center;
   gap: 0.65rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .summary-cart__input {
@@ -158,16 +167,16 @@
   max-width: 280px;
   padding: 0.55rem 0.85rem;
   font-size: 0.95rem;
-  color: var(--color-text-main);
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
 }
 
 .summary-cart__input:focus {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 1px;
-  border-color: var(--color-primary);
+  border-color: var(--accent-primary);
 }
 
 .summary-cart__apply {
@@ -175,24 +184,24 @@
   font-size: 0.9rem;
   font-weight: 500;
   color: #ffffff;
-  background-color: var(--color-primary);
-  border: 1px solid var(--color-primary-hover);
-  border-radius: var(--radius-md);
+  background-color: var(--accent-primary);
+  border: 1px solid var(--accent-hover);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
 .summary-cart__apply:hover {
-  background-color: var(--color-primary-hover);
+  background-color: var(--accent-hover);
 }
 
 .summary-cart__promo-tag {
   padding: 0.3rem 0.75rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-primary-hover);
+  color: var(--accent-hover);
   background-color: #dcfce7;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
 }
 
 .summary-cart__totals {
@@ -205,14 +214,16 @@
 .summary-cart__row {
   margin: 0;
   font-size: 0.95rem;
-  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
 }
 
 .summary-cart__all-price {
   margin: 0.25rem 0 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-text-main);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
 .summary-cart__clear {
@@ -220,10 +231,10 @@
   padding: 0.5rem 1rem;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #dc2626;
+  color: var(--status-danger);
   background-color: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
@@ -231,6 +242,7 @@
 .summary-cart__clear:hover {
   background-color: #fee2e2;
 }
+
 @media (max-width: 640px) {
   .item-cart {
     grid-template-columns: 60px 1fr;
