@@ -29,7 +29,7 @@ export function createAboutPage(): HTMLElement {
   const description = document.createElement('p');
   description.className = 'about-page__description';
   description.textContent =
-    'An online grocery store featuring a curated product catalog, category filtering, and an interactive shopping cart.';
+    'A curated online grocery store for fresh fruits, vegetables, dairy, artisan bakery, meat, and beverages with smart filtering and an interactive cart.';
 
   hero.append(heroHeader, description);
 
