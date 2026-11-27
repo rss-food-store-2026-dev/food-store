@@ -8,7 +8,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1.49,
     unit: '1 kg',
     description: 'Sweet ripe bananas rich in potassium and natural energy.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Bananas',
+    image: './images/products/bananas.webp',
   },
   {
     id: 'prod-2',
@@ -17,7 +17,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 3.99,
     unit: '2 pcs',
     description: 'Creamy Hass avocados ready for salads and breakfast toast.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Avocados',
+    image: './images/products/avocados.webp',
   },
   {
     id: 'prod-3',
@@ -26,7 +26,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2.79,
     unit: '500 g',
     description: 'Crisp and sweet vine-ripened cherry tomatoes.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Tomatoes',
+    image: './images/products/tomatoes.webp',
   },
   {
     id: 'prod-4',
@@ -35,7 +35,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 1.89,
     unit: '1 L',
     description: 'Pasteurized fresh whole milk from local dairy farms.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Farm+Milk',
+    image: './images/products/farm-milk.webp',
   },
   {
     id: 'prod-5',
@@ -44,7 +44,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2.29,
     unit: '400 g',
     description: 'Thick high-protein plain yogurt with no added sugar.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Greek+Yogurt',
+    image: './images/products/greek-yogurt.webp',
   },
   {
     id: 'prod-6',
@@ -53,7 +53,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 2.59,
     unit: '600 g',
     description: 'Artisan crusty loaf baked with natural wild yeast starter.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Sourdough+Bread',
+    image: './images/products/sourdough-bread.webp',
   },
   {
     id: 'prod-7',
@@ -62,7 +62,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 3.49,
     unit: '4 pcs',
     description: 'Flaky golden French-style croissants made with real butter.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Croissants',
+    image: './images/products/croissants.webp',
   },
   {
     id: 'prod-8',
@@ -71,7 +71,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 8.99,
     unit: '400 g',
     description: 'Chilled boneless salmon fillet rich in Omega-3.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Salmon+Fillet',
+    image: './images/products/salmon-fillet.webp',
   },
   {
     id: 'prod-9',
@@ -80,7 +80,7 @@ export const PRODUCTS: readonly Product[] = [
     price: 5.49,
     unit: '700 g',
     description: 'Lean skinless chicken breast fillet ready for roasting or grilling.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Chicken+Breast',
+    image: './images/products/chicken-breast.webp',
   },
   {
     id: 'prod-10',
@@ -89,6 +89,6 @@ export const PRODUCTS: readonly Product[] = [
     price: 3.19,
     unit: '1 L',
     description: '100% squeezed orange juice with pulp and no concentrates.',
-    image: 'https://placehold.co/300x200/f3f4f6/1f2937?text=Orange+Juice',
+    image: './images/products/orange-juice.webp',
   },
 ];

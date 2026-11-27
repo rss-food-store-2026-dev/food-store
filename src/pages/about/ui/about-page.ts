@@ -1,4 +1,5 @@
 import './about-page.css';
+import logoUrl from '../../../shared/assets/logo.jpeg';
 import { TEAM_MEMBERS } from '../../../shared/config/team.js';
 
 export function createAboutPage(): HTMLElement {
@@ -9,16 +10,28 @@ export function createAboutPage(): HTMLElement {
   const hero = document.createElement('div');
   hero.className = 'about-page__hero';
 
+  const heroHeader = document.createElement('div');
+  heroHeader.className = 'about-page__hero-header';
+
+  const logo = document.createElement('img');
+  logo.className = 'about-page__logo';
+  logo.src = logoUrl;
+  logo.alt = 'Food Store logo';
+  logo.width = 96;
+  logo.height = 96;
+
   const title = document.createElement('h1');
   title.className = 'about-page__title';
   title.textContent = 'Food Store';
+
+  heroHeader.append(logo, title);
 
   const description = document.createElement('p');
   description.className = 'about-page__description';
   description.textContent =
     'An online grocery store featuring a curated product catalog, category filtering, and an interactive shopping cart.';
 
-  hero.append(title, description);
+  hero.append(heroHeader, description);
 
   const teamHeading = document.createElement('h2');
   teamHeading.className = 'about-page__subtitle';

@@ -6,8 +6,27 @@
   border-radius: var(--radius-lg);
 }
 
+.about-page__hero-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.about-page__logo {
+  display: block;
+  width: 96px;
+  height: 96px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
 .about-page__title {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-family: var(--font-heading);
   font-size: 2.25rem;
   font-weight: 700;

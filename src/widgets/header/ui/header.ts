@@ -1,5 +1,6 @@
 import './header.css';
 import { cartStore } from '../../../features/cart/index.js';
+import logoUrl from '../../../shared/assets/logo.jpeg';
 
 export type AppRoute = 'about' | 'catalog' | 'cart';
 
@@ -24,9 +25,21 @@ export function createHeader(
   const inner = document.createElement('div');
   inner.className = 'app-header__inner';
 
+  const brandGroup = document.createElement('div');
+  brandGroup.className = 'app-header__brand-group';
+
+  const logo = document.createElement('img');
+  logo.className = 'app-header__logo';
+  logo.src = logoUrl;
+  logo.alt = 'Food Store logo';
+  logo.width = 32;
+  logo.height = 32;
+
   const brand = document.createElement('span');
   brand.className = 'app-header__brand';
   brand.textContent = 'Food Store';
+
+  brandGroup.append(logo, brand);
 
   const nav = document.createElement('nav');
   nav.className = 'app-nav';
@@ -83,7 +96,7 @@ export function createHeader(
   }
 
   setActiveButton(initialRoute);
-  inner.append(brand, nav);
+  inner.append(brandGroup, nav);
   header.append(inner);
 
   return header;
