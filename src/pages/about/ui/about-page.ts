@@ -48,9 +48,12 @@ export function createAboutPage(): HTMLElement {
     nameEl.className = 'team-card__name';
     nameEl.textContent = member.displayName;
 
-    const loginEl = document.createElement('p');
-    loginEl.className = 'team-card__login';
-    loginEl.textContent = `@${member.githubLogin}`;
+    const loginLink = document.createElement('a');
+    loginLink.className = 'team-card__login';
+    loginLink.href = member.githubUrl;
+    loginLink.target = '_blank';
+    loginLink.rel = 'noopener noreferrer';
+    loginLink.textContent = `@${member.githubLogin}`;
 
     const contributionEl = document.createElement('p');
     contributionEl.className = 'team-card__contribution';
@@ -60,7 +63,7 @@ export function createAboutPage(): HTMLElement {
         ? trimmedContribution
         : 'Contribution details will be added before the final release.';
 
-    item.append(nameEl, loginEl, contributionEl);
+    item.append(nameEl, loginLink, contributionEl);
     list.append(item);
   });
 
